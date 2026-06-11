@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <script>
+    window.history.replaceState({}, document.title, '/');  //needs understanding
+</script>
+</head>
+
+<body>
+
+
+    <h1>URL SHORTENER</h1>
+   
+        <!-- jo backend se data atha ha wo local ma huta h -->
+        <% if (locals.id) { %>
+        <div class="generated-url">
+            <span class="label">URL Generated</span>
+            <span class="url-value">http://localhost:9000/url/<%= id %>
+            </span>
+        </div>
+        <% } %>
+        
+        <form method="POST" action="/url"> <!-- action = which route -->
+            <label for="input">Enter Your Original URL: </label>
+            <input type="text" id="input" name="url"
+                placeholder="http://example.com" required><!--url=http://google.com-->
+            <button type="submit">Generate</button>
+        </form>
+
+    </div>
+
+    <% if (locals.message) { %>
+<div class="message"><%= message %></div>
+<% } %>
+
+
+        <% if (locals.urls) { %>
+        <table border="2">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Short ID</th>
+                    <th>Redirected</th>
+                    <th>Clicks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% urls.forEach((url, index) => { %>
+                <tr>
+                    <td>
+                        <%= index + 1 %>
+                    </td>
+                    <td>
+                        <%= url.shortId %>
+                    </td>
+                    <td>
+                        <%= url.redirectURL %>
+                    </td>
+                    <td>
+                        <%= url.visitHistory.length %>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <% } %>
+    </div>
+
+</body>
+
+</html>
+<!-- the name is  important as it will be passed to backend -->

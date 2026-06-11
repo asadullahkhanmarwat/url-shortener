@@ -1,0 +1,15 @@
+Schema - We have the Structure
+    schema - Model
+      Model - BY Using model we perform CRUD Operations
+      
+
+
+PRG (POST REDIRECTS GET)
+needs to understand this well also
+
+ <script>
+    window.history.replaceState({}, document.title, '/');  //needs understanding
+</script>
+
+
+url has limit of characters around ~2000 so think before sending something through method="POST"
